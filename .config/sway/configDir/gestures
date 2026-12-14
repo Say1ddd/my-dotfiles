@@ -10,8 +10,8 @@ bindgesture swipe:3:right move right
 bindgesture swipe:3:down move down
 bindgesture swipe:3:left move left
 
-bindgesture pinch:3:outward exec ~/.config/sway/scripts/resize-floating.sh outward
-bindgesture pinch:3:inward exec ~/.config/sway/scripts/resize-floating.sh inward
+# bindgesture pinch:3:outward exec ~/.config/sway/scripts/resize-floating.sh outward
+# bindgesture pinch:3:inward exec ~/.config/sway/scripts/resize-floating.sh inward
 
 # bindgesture hold:3 floating toggle
 
