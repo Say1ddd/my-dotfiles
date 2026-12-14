@@ -1,3 +1,5 @@
+exec /usr/libexec/sway-systemd/session.sh
+
 include configDir/variables
 include configDir/input
 include configDir/output
