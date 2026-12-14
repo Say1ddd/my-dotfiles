@@ -1,0 +1,13 @@
+exec serpantinumd start
+
+assign [app_id="kitty"] workspace number 3
+assign [app_id="org.mozilla.firefox"] workspace number 2
+assign [app_id="discord-ptb"] workspace number 1
+assign [class="Spotify"] workspace number 1
+
+exec kitty
+exec firefox
+exec spotify
+exec discord-ptb
+
+exec serpantinum msg 2

@@ -1,0 +1,21 @@
+# bindgesture swipe:4:left exec firefox
+
+# bindgesture hold:4 exec notify-send "Touchpad hold"
+
+bindgesture pinch:4:inward move scratchpad
+bindgesture pinch:4:outward scratchpad show
+
+bindgesture swipe:3:up move up
+bindgesture swipe:3:right move right
+bindgesture swipe:3:down move down
+bindgesture swipe:3:left move left
+
+bindgesture pinch:3:outward exec ~/.config/sway/scripts/resize-floating.sh outward
+bindgesture pinch:3:inward exec ~/.config/sway/scripts/resize-floating.sh inward
+
+# bindgesture hold:3 floating toggle
+
+bindgesture swipe:4:right exec ~/.config/sway/scripts/workspace-prev.sh
+bindgesture swipe:4:left exec ~/.config/sway/scripts/workspace-next.sh
+
+bindgesture hold:4 fullscreen
