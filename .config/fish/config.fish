@@ -18,7 +18,7 @@ alias x11-get-tree="swaymsg -t get_tree | jq '.. | objects | select(.window_prop
 
 # Replace greetings
 function fish_greeting
-	if status is-interactive; and not set -q TMUX
-    		exec tmux
-	end
+    if status is-interactive; and not set -q TMUX; and set -q SWAYSOCK
+        exec tmux new-session
+    end
 end
