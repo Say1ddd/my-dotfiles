@@ -18,4 +18,7 @@ bindgesture swipe:3:left move left
 bindgesture swipe:4:right exec ~/.config/sway/scripts/workspace-prev.sh
 bindgesture swipe:4:left exec ~/.config/sway/scripts/workspace-next.sh
 
+bindgesture pinch:3:outward exec serpantinum volume raise
+bindgesture pinch:3:inward exec serpantinum volume lower
+
 bindgesture hold:4 fullscreen
