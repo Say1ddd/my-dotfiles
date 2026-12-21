@@ -1,5 +1,7 @@
 exec /usr/libexec/sway-systemd/session.sh
 
+focus_follows_mouse always
+
 include configDir/variables
 include configDir/input
 include configDir/output
