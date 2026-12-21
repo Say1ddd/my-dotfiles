@@ -21,5 +21,5 @@ exec kdeconnect-indicator
 exec serpantinum msg 2
 
 # scripts
-exec python3 ~/.local/bin/sway-opacity.py
-exec python3 ~/.local/bin/sway-config-transition.py
+exec python3 ~/.config/sway/scripts/sway-opacity.py
+exec python3 ~/.config/sway/scripts/sway-config-transition.py
