@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+
+import asyncio
+import i3ipc.aio
+
+i3 = i3ipc.aio.Connection()
+
+previous_state = None
+
+ON_FOCUSED = "serpantinum config set wallpaperTransition.mode 'custom'; serpantinum config set wallpaperTransition.effects.clock.duration 5000; serpantinum config set wallpaperCarousel.interval 10"
+ON_EMPTY = "serpantinum config set wallpaperTransition.mode 'random'; serpantinum config set wallpaperTransition.effects.clock.duration 2000; serpantinum config set wallpaperCarousel.interval 180"
+
+async def get_focus_state():
+    tree = await i3.get_tree()
+
+    focused = tree.find_focused()
+
+    # No focused application window.
+    if focused is None or focused.type != "con":
+        return False
+
+    return True
+
+
+async def check_state():
+    global previous_state
+
+    current_state = await get_focus_state()
+
+    if current_state == previous_state:
+        return
+
+    previous_state = current_state
+
+    if current_state:
+        await asyncio.create_subprocess_shell(ON_FOCUSED)
+    else:
+        await asyncio.create_subprocess_shell(ON_EMPTY)
+
+
+async def on_focus(i3, event):
+    await check_state()
+
+
+async def main():
+    i3.on("window::focus", on_focus)
+    i3.on("window::close", on_focus)
+    i3.on("workspace::focus", on_focus)
+
+    await i3.connect()
+
+    await check_state()
+    await i3.main()
+
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        pass
