@@ -6,6 +6,7 @@ assign [app_id="org.mozilla.firefox"] workspace number 2
 assign [app_id="discord-ptb"] workspace number 1
 assign [class="Spotify"] workspace number 1
 
+# bin
 exec ~/AppImages/obsidian.appimage
 exec kitty
 exec firefox
@@ -16,6 +17,9 @@ exec spotify
 exec kdeconnectd
 exec kdeconnect-indicator
 
+# init
 exec serpantinum msg 2
 
+# scripts
 exec python3 ~/.local/bin/sway-opacity.py
+exec python3 ~/.local/bin/sway-config-transition.py
