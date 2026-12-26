@@ -7,8 +7,75 @@ i3 = i3ipc.aio.Connection()
 
 previous_state = None
 
-ON_FOCUSED = "serpantinum config set wallpaperTransition.mode 'custom'; serpantinum config set wallpaperTransition.effects.clock.duration 5000; serpantinum config set wallpaperCarousel.interval 10"
-ON_EMPTY = "serpantinum config set wallpaperTransition.mode 'random'; serpantinum config set wallpaperTransition.effects.clock.duration 2000; serpantinum config set wallpaperCarousel.interval 180"
+ON_FOCUSED = """
+serpantinum config set dock.smartAutohide false
+sleep 0.3
+serpantinum config set wallpaperTransition.mode 'custom'
+serpantinum config set wallpaperTransition.effects.clock.duration 5000
+serpantinum config set wallpaperCarousel.interval 10
+serpantinum config set bar.autohide false
+serpantinum config set bar.modules.center '["focus"]'
+serpantinum config set bar.modules.left '[ \
+        "left", \
+        [ \
+          "workspaces", \
+          "timedate", \
+          "info", \
+          "weather" \
+        ], \
+        "media", \
+	"vis" \
+      ]'
+serpantinum config set bar.modules.right '[ \
+        [ \
+          "tray", \
+          "kb", \
+          "mic" \
+        ], \
+        "wellbeing", \
+        [ \
+          "wifi", \
+          "bt", \
+          "vol", \
+          "bat" \
+        ] \
+      ]'
+"""
+
+ON_EMPTY = """
+serpantinum config set wallpaperTransition.mode 'random'
+serpantinum config set wallpaperTransition.effects.clock.duration 2000
+serpantinum config set wallpaperCarousel.interval 180
+serpantinum config set bar.autohide true
+serpantinum config set bar.modules.center '[]'
+serpantinum config set bar.modules.left '[ \
+        "left", \
+        [ \
+          "workspaces", \
+          "timedate", \
+          "info", \
+          "weather" \
+        ], \
+        "media" \
+      ]'
+serpantinum config set bar.modules.right '[ \
+        "vis", \
+        [ \
+          "tray", \
+          "kb", \
+          "mic" \
+        ], \
+        "wellbeing", \
+        [ \
+          "wifi", \
+          "bt",  \
+          "vol", \
+          "bat" \
+        ] \
+      ]'
+sleep 0.5
+serpantinum config set dock.smartAutohide true
+"""
 
 async def get_focus_state():
     tree = await i3.get_tree()

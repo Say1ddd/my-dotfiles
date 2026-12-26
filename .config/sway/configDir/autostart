@@ -17,9 +17,7 @@ exec spotify
 exec kdeconnectd
 exec kdeconnect-indicator
 
-# init
-exec serpantinum msg 2
-
+exec sleep 1.5
 # scripts
 exec python3 ~/.config/sway/scripts/sway-opacity.py
 exec python3 ~/.config/sway/scripts/sway-config-transition.py
