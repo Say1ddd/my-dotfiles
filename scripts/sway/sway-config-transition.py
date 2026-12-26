@@ -5,8 +5,6 @@ import i3ipc.aio
 
 i3 = i3ipc.aio.Connection()
 
-previous_state = None
-
 ON_FOCUSED = """
 serpantinum config set dock.smartAutohide false
 sleep 0.3
@@ -77,6 +75,29 @@ sleep 0.5
 serpantinum config set dock.smartAutohide true
 """
 
+
+desired_state = None
+applied_state = None
+transition_task = None
+
+
+async def apply_pending_states():
+    global applied_state
+
+    while applied_state != desired_state:
+        target_state = desired_state
+
+        script = ON_FOCUSED if target_state else ON_EMPTY
+
+        process = await asyncio.create_subprocess_shell(script)
+        returncode = await process.wait()
+
+        if returncode != 0:
+            print(f"Transition failed: {'FOCUSED' if target_state else 'EMPTY'} (exit {returncode})")
+
+        applied_state = target_state
+
+
 async def get_focus_state():
     tree = await i3.get_tree()
 
@@ -90,19 +111,17 @@ async def get_focus_state():
 
 
 async def check_state():
-    global previous_state
+    global desired_state, transition_task
 
     current_state = await get_focus_state()
 
-    if current_state == previous_state:
+    if current_state == desired_state:
         return
 
-    previous_state = current_state
+    desired_state = current_state
 
-    if current_state:
-        await asyncio.create_subprocess_shell(ON_FOCUSED)
-    else:
-        await asyncio.create_subprocess_shell(ON_EMPTY)
+    if transition_task is None or transition_task.done():
+        transition_task = asyncio.create_task(apply_pending_states())
 
 
 async def on_focus(i3, event):
